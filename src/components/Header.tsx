@@ -32,31 +32,30 @@ export const Header = () => {
           </div>
 
           {/* Actions */}
-          <div className="flex items-center gap-2 md:gap-4">
+          <div className="flex items-center gap-3 md:gap-6">
             {/* Favorites - Hidden on mobile */}
-            <Button variant="ghost" size="icon" className="hidden md:inline-flex hover:text-primary">
+            <Link to="/favoritos" className="hidden md:flex flex-col items-center gap-1 hover:text-primary transition-colors">
               <Heart className="h-5 w-5" />
-            </Button>
+              <span className="text-xs">Favoritos</span>
+            </Link>
 
             {/* Login */}
-            <Link to="/auth">
-              <Button variant="ghost" size="icon" className="hover:text-primary">
-                <User className="h-5 w-5" />
-                <span className="sr-only md:not-sr-only md:ml-2 hidden lg:inline">Ingresar</span>
-              </Button>
+            <Link to="/auth" className="flex flex-col items-center gap-1 hover:text-primary transition-colors">
+              <User className="h-5 w-5" />
+              <span className="text-xs hidden md:block">Ingresar</span>
             </Link>
 
             {/* Cart */}
-            <Link to="/cart">
-              <Button variant="ghost" size="icon" className="relative hover:text-primary">
+            <Link to="/cart" className="flex flex-col items-center gap-1 hover:text-primary transition-colors relative">
+              <div className="relative">
                 <ShoppingCart className="h-5 w-5" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-primary text-primary-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
+                  <span className="absolute -top-2 -right-2 bg-primary text-primary-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold">
                     {cartCount}
                   </span>
                 )}
-                <span className="sr-only md:not-sr-only md:ml-2 hidden lg:inline">Carrito</span>
-              </Button>
+              </div>
+              <span className="text-xs hidden md:block">Carrito</span>
             </Link>
 
             {/* Mobile Menu Toggle */}

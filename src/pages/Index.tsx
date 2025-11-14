@@ -12,17 +12,19 @@ import {
   Package, 
   Leaf,
   ArrowRight,
-  TrendingDown
+  TrendingDown,
+  Lightbulb,
+  Apple
 } from "lucide-react";
 
 const categories = [
   { name: "Bazar", icon: ShoppingBasket, color: "bg-primary", link: "/productos?cat=bazar" },
   { name: "Comestibles", icon: Coffee, color: "bg-secondary", link: "/productos?cat=comestibles" },
   { name: "Bebidas", icon: Coffee, color: "bg-accent", link: "/productos?cat=bebidas" },
-  { name: "Electricidad", icon: Zap, color: "bg-success", link: "/productos?cat=electricidad" },
+  { name: "Electricidad", icon: Lightbulb, color: "bg-success", link: "/productos?cat=electricidad" },
   { name: "Limpieza", icon: Sparkles, color: "bg-primary", link: "/productos?cat=limpieza" },
   { name: "Plásticos", icon: Package, color: "bg-secondary", link: "/productos?cat=plasticos" },
-  { name: "Saludable", icon: Leaf, color: "bg-success", link: "/productos?cat=saludable" },
+  { name: "Saludable", icon: Apple, color: "bg-success", link: "/productos?cat=saludable" },
 ];
 
 const featuredProducts = [
