@@ -1,10 +1,11 @@
 import { LucideIcon } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Link } from "react-router-dom";
+import React from "react";
 
 interface CategoryCardProps {
   name: string;
-  icon: LucideIcon;
+  icon: LucideIcon | React.ComponentType<React.SVGProps<SVGSVGElement>>;
   color: string;
   link: string;
 }
