@@ -7,21 +7,24 @@ import { Button } from "@/components/ui/button";
 import { 
   ShoppingBasket, 
   Coffee, 
+  Zap, 
   Sparkles, 
   Package, 
+  Leaf,
   ArrowRight,
-  TrendingDown
+  TrendingDown,
+  Lightbulb,
+  Apple
 } from "lucide-react";
-import { GroceryIcon, ElectricityIcon, HealthyIcon } from "@/components/icons/CustomIcons";
 
 const categories = [
   { name: "Bazar", icon: ShoppingBasket, color: "bg-primary", link: "/productos?cat=bazar" },
-  { name: "Comestibles", icon: GroceryIcon, color: "bg-secondary", link: "/productos?cat=comestibles" },
+  { name: "Comestibles", icon: Coffee, color: "bg-secondary", link: "/productos?cat=comestibles" },
   { name: "Bebidas", icon: Coffee, color: "bg-accent", link: "/productos?cat=bebidas" },
-  { name: "Electricidad", icon: ElectricityIcon, color: "bg-success", link: "/productos?cat=electricidad" },
+  { name: "Electricidad", icon: Lightbulb, color: "bg-success", link: "/productos?cat=electricidad" },
   { name: "Limpieza", icon: Sparkles, color: "bg-primary", link: "/productos?cat=limpieza" },
   { name: "Plásticos", icon: Package, color: "bg-secondary", link: "/productos?cat=plasticos" },
-  { name: "Saludable", icon: HealthyIcon, color: "bg-success", link: "/productos?cat=saludable" },
+  { name: "Saludable", icon: Apple, color: "bg-success", link: "/productos?cat=saludable" },
 ];
 
 const featuredProducts = [
