@@ -1,0 +1,33 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, xml, pdo_mysql, xdebug
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Composer
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+      - name: Install NPM deps
+        run: npm ci
+      - name: Run lint (Pint)
+        run: vendor/bin/pint
+      - name: Run unit tests
+        run: vendor/bin/phpunit --coverage-text
+      - name: Run JS build (assets)
+        run: npm run build
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: storage/coverage
